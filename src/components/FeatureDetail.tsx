@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface FeatureDetailProps {
   id: string;
@@ -10,6 +10,7 @@ interface FeatureDetailProps {
   description: string;
   points: string[];
   reverse?: boolean;
+  bgLight?: boolean;
 }
 
 export default function FeatureDetail({
@@ -20,10 +21,13 @@ export default function FeatureDetail({
   description,
   points,
   reverse = false,
+  bgLight = true,
 }: FeatureDetailProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -45,30 +49,55 @@ export default function FeatureDetail({
     <section
       id={id}
       ref={sectionRef}
-      className={`py-24 md:py-32 bg-white ${reverse ? "" : "bg-[#f4f0ef]"}`}
+      className={`py-24 md:py-32 ${bgLight ? "bg-white" : "bg-[#f4f0ef]"}`}
+      data-framer-name={`Feature: ${title}`}
     >
-      <div className="max-w-7xl mx-auto px-6">
-        <div className={`grid lg:grid-cols-2 gap-12 lg:gap-20 items-center ${reverse ? "lg:flex-row-reverse" : ""}`}>
-          <div className={`scroll-animate opacity-0 translate-y-8 ${reverse ? "lg:order-2" : ""}`}>
+      <div className="max-w-[1440px] mx-auto px-8 md:px-16">
+        <div
+          className={`grid lg:grid-cols-2 gap-12 lg:gap-20 items-center ${
+            reverse ? "lg:flex-row-reverse" : ""
+          }`}
+        >
+          {/* Text Content */}
+          <div
+            className={`scroll-animate opacity-0 translate-y-8 ${
+              reverse ? "lg:order-2" : ""
+            } ${mounted ? "opacity-100 translate-y-0" : ""}`}
+            style={{ transition: "all 0.7s cubic-bezier(0.16, 1, 0.3, 1)" }}
+          >
             <div className="flex items-center gap-4 mb-6">
-              <span className="text-sm font-medium text-[#766f76] uppercase tracking-wider">{subtitle}</span>
+              <span className="text-[14px] font-medium text-[#766f76] uppercase tracking-wider">
+                {subtitle}
+              </span>
               <span className="text-[#766f76]">—</span>
-              <span className="text-2xl md:text-3xl font-bold text-[#2e2a26]">{title}</span>
+              <span className="text-[24px] md:text-[32px] font-bold text-[#2e2a26]">
+                {title}
+              </span>
             </div>
-            
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[#2e2a26] mb-6">
+
+            <h2 className="text-[28px] md:text-[36px] lg:text-[48px] font-bold tracking-tight text-[#2e2a26] mb-6">
               {tagline}
             </h2>
-            
-            <p className="text-lg md:text-xl text-[#766f76] leading-relaxed mb-8">
+
+            <p className="text-[16px] md:text-[18px] text-[#766f76] leading-relaxed mb-8">
               {description}
             </p>
-            
+
             <ul className="space-y-4">
               {points.map((point, index) => (
                 <li key={index} className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-[#2e2a26] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  <svg
+                    className="w-6 h-6 text-[#2e2a26] flex-shrink-0 mt-0.5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 13l4 4L19 7"
+                    />
                   </svg>
                   <span className="text-[#2e2a26]">{point}</span>
                 </li>
@@ -76,14 +105,24 @@ export default function FeatureDetail({
             </ul>
           </div>
 
-          <div className={`scroll-animate opacity-0 translate-y-8 ${reverse ? "lg:order-1" : ""}`} style={{ transitionDelay: "150ms" }}>
+          {/* Visual */}
+          <div
+            className={`scroll-animate opacity-0 translate-y-8 ${
+              reverse ? "lg:order-1" : ""
+            } ${mounted ? "opacity-100 translate-y-0" : ""}`}
+            style={{ transition: "all 0.7s cubic-bezier(0.16, 1, 0.3, 1) 150ms" }}
+          >
             <div className="relative aspect-[4/3] bg-[#f4f0ef] rounded-3xl overflow-hidden">
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="text-center p-8">
                   <div className="w-24 h-24 md:w-32 md:h-32 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
-                    <span className="text-3xl md:text-4xl font-bold text-[#2e2a26]">{title}</span>
+                    <span className="text-[28px] md:text-[36px] font-bold text-[#2e2a26]">
+                      {title}
+                    </span>
                   </div>
-                  <p className="text-lg md:text-xl font-medium text-[#766f76]">{subtitle}</p>
+                  <p className="text-[16px] md:text-[18px] font-medium text-[#766f76]">
+                    {subtitle}
+                  </p>
                 </div>
               </div>
               <div className="absolute top-4 right-4 w-20 h-20 md:w-32 md:h-32 border-2 border-dashed border-[#e8e2df] rounded-full" />
